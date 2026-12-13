@@ -9,115 +9,163 @@
 </head>
 <body>
 
-    <header class="header">
-        <div class="logo">
-            <div class="logo-icon">XY</div>
-            <div>
-                <h1>Plano Interativo</h1>
-                <span>Explore o plano cartesiano</span>
+<header class="header">
+    <div class="logo">
+        <div class="logo-icon">XY</div>
+        <div>
+            <h1>Plano Interativo</h1>
+            <span>Explore o plano cartesiano</span>
+        </div>
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="intro">
+        <span class="tag">MATEMÁTICA INTERATIVA</span>
+        <h2>Construa seu plano cartesiano</h2>
+        <p>Adicione pontos, conecte coordenadas e explore diferentes trajetórias.</p>
+    </section>
+
+    <section class="workspace">
+
+        <!-- GRÁFICO -->
+        <div class="graph-card">
+            <div class="card-header">
+                <div>
+                    <h3>Plano cartesiano</h3>
+                    <p>Visualização dos pontos e trajetórias</p>
+                </div>
+                <span class="live-status">
+                    <span></span> Ao vivo
+                </span>
+            </div>
+
+            <div class="graph-container">
+                <canvas id="graphCanvas"></canvas>
+            </div>
+
+            <div class="graph-legend">
+                <div><span class="legend-dot"></span> Ponto</div>
+                <div><span class="legend-line"></span> Projeção</div>
+                <div><span class="legend-trajectory"></span> Trajetória</div>
+                <div><span class="legend-grid"></span> Grade</div>
             </div>
         </div>
-    </header>
 
-    <main class="container">
+        <!-- CONTROLES -->
+        <aside class="control-card">
 
-        <section class="intro">
-            <div>
-                <span class="tag">MATEMÁTICA INTERATIVA</span>
-                <h2>Construa seu plano cartesiano</h2>
-                <p>Adicione pontos, escolha suas coordenadas e visualize suas posições no gráfico.</p>
-            </div>
-        </section>
-
-        <section class="workspace">
-
-            <!-- ÁREA DO GRÁFICO -->
-            <div class="graph-card">
-                <div class="card-header">
-                    <div>
-                        <h3>Plano cartesiano</h3>
-                        <p>Visualização dos pontos adicionados</p>
-                    </div>
-                    <span class="live-status">
-                        <span></span> Ao vivo
-                    </span>
+            <div class="card-header">
+                <div>
+                    <h3>Coordenadas</h3>
+                    <p>Gerencie seus pontos</p>
                 </div>
-
-                <div class="graph-container">
-                    <canvas id="graphCanvas"></canvas>
-                </div>
-
-                <div class="graph-legend">
-                    <div>
-                        <span class="legend-dot"></span>
-                        Ponto
-                    </div>
-                    <div>
-                        <span class="legend-line"></span>
-                        Projeção nos eixos
-                    </div>
-                    <div>
-                        <span class="legend-grid"></span>
-                        Grade
-                    </div>
-                </div>
+                <span class="point-count" id="pointCount">1 ponto</span>
             </div>
 
-            <!-- PAINEL DE CONTROLE -->
-            <aside class="control-card">
+            <div class="scale-section">
+                <label for="scaleSelect">Escala dos eixos</label>
+                <select id="scaleSelect">
+                    <option value="1">De 1 em 1</option>
+                    <option value="0.5">De 0,5 em 0,5</option>
+                    <option value="0.1">De 0,1 em 0,1</option>
+                </select>
+                <p class="helper-text">
+                    Define o intervalo entre as marcações dos eixos X e Y.
+                </p>
+            </div>
 
-                <div class="card-header">
-                    <div>
-                        <h3>Coordenadas</h3>
-                        <p>Gerencie seus pontos</p>
-                    </div>
-                    <span class="point-count" id="pointCount">1 ponto</span>
+            <div class="divider"></div>
+
+            <!-- PONTOS -->
+            <div class="points-header">
+                <h4>Meus pontos</h4>
+                <button class="add-btn" id="addPointBtn">+</button>
+            </div>
+
+            <div id="pointsList" class="points-list"></div>
+
+            <div class="divider"></div>
+
+            <!-- TRAJETÓRIAS -->
+            <div class="trajectory-heading">
+                <div>
+                    <h3>Trajetórias</h3>
+                    <p>Conecte dois ou mais pontos</p>
+                </div>
+                <span class="trajectory-icon">⌁</span>
+            </div>
+
+            <div class="trajectory-form">
+
+                <label>Selecione os pontos</label>
+
+                <p class="helper-text">
+                    Marque pelo menos dois pontos. A ordem da lista define a sequência da trajetória.
+                </p>
+
+                <div id="trajectoryPoints" class="trajectory-points">
                 </div>
 
-                <div class="scale-section">
-                    <label for="scaleSelect">Escala dos eixos</label>
-                    <select id="scaleSelect">
-                        <option value="1">De 1 em 1</option>
-                        <option value="0.5">De 0,5 em 0,5</option>
-                        <option value="0.1">De 0,1 em 0,1</option>
-                    </select>
-                    <p class="helper-text">Define o intervalo entre as marcações dos eixos X e Y.</p>
+                <label for="lineType">Tipo de trajetória</label>
+
+                <select id="lineType">
+                    <option value="straight">Linha reta</option>
+                    <option value="step">Linha degrau</option>
+                    <option value="parabola">Parábola</option>
+                    <option value="cubic">Curva cúbica (S)</option>
+                    <option value="spline">Spline</option>
+                    <option value="bezier">Curva de Bézier</option>
+                    <option value="exponential">Exponencial</option>
+                    <option value="logarithmic">Logarítmica</option>
+                    <option value="sine">Senoidal</option>
+                </select>
+
+                <div id="curveOptions" class="curve-options">
+                    <label for="curveIntensity">Intensidade da curva</label>
+                    <input
+                        type="range"
+                        id="curveIntensity"
+                        min="1"
+                        max="100"
+                        value="35"
+                    >
+                    <span id="intensityValue">35%</span>
+                    <p class="helper-text">
+                        Ajusta a amplitude das curvas que possuem intensidade.
+                    </p>
                 </div>
 
-                <div class="divider"></div>
-
-                <div class="points-header">
-                    <h4>Meus pontos</h4>
-                    <button class="add-btn" id="addPointBtn" title="Adicionar ponto">
-                        +
-                    </button>
-                </div>
-
-                <div id="pointsList" class="points-list"></div>
-
-                <button class="clear-btn" id="clearBtn">
-                    Limpar todos os pontos
+                <button id="addTrajectoryBtn" class="trajectory-add-btn">
+                    + Adicionar trajetória
                 </button>
 
-            </aside>
+                <p id="trajectoryFeedback" class="feedback"></p>
 
-        </section>
+            </div>
 
-        <footer>
-            <p>Plano Interativo · Ferramenta de aprendizagem matemática</p>
-        </footer>
+            <!-- LISTA DE TRAJETÓRIAS -->
+            <div class="saved-trajectories">
+                <h4>Trajetórias adicionadas</h4>
+                <div id="trajectoriesList"></div>
+            </div>
 
-    </main>
+            <button class="clear-btn" id="clearBtn">
+                Limpar todos os pontos
+            </button>
 
-    <script src="script.js"></script>
+        </aside>
+
+    </section>
+
+    <footer>
+        <p>Plano Interativo · Ferramenta de aprendizagem matemática</p>
+    </footer>
+
+</main>
+
+<script src="script.js"></script>
+
 </body>
 </html>
-
-
-echo "# Plano-cartesiano" >> README.md
-git init
-git add README.md
-git commit -m "first commit"
-git branch -M main
-git remote add origin https://github.com/JoaoEduardo-dv/Plano-cartesiano.git
-git push -u origin main

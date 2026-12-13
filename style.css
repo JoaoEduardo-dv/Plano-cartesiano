@@ -52,7 +52,6 @@ body {
 
 .logo h1 {
     font-size: 17px;
-    font-weight: 700;
 }
 
 .logo span {
@@ -95,7 +94,7 @@ body {
     line-height: 1.6;
 }
 
-/* ÁREA PRINCIPAL */
+/* LAYOUT */
 
 .workspace {
     display: grid;
@@ -170,7 +169,7 @@ body {
 .graph-legend {
     display: flex;
     flex-wrap: wrap;
-    gap: 22px;
+    gap: 18px;
     margin-top: 18px;
 }
 
@@ -194,35 +193,32 @@ body {
     border-top: 2px dashed #9ba7e9;
 }
 
+.legend-trajectory {
+    width: 17px;
+    border-top: 3px solid #e65c74;
+}
+
 .legend-grid {
     width: 17px;
     border-top: 1px dotted #c9cedd;
 }
 
-/* PAINEL DE CONTROLE */
-
-.point-count {
-    font-size: 10px;
-    font-weight: 600;
-    color: var(--primary);
-    background: #eef0ff;
-    padding: 7px 10px;
-    border-radius: 20px;
-    white-space: nowrap;
-}
+/* ESCALA */
 
 .scale-section {
     margin-top: 27px;
 }
 
-.scale-section label {
+.scale-section label,
+.trajectory-form > label {
     font-size: 12px;
     font-weight: 600;
     display: block;
     margin-bottom: 9px;
 }
 
-.scale-section select {
+.scale-section select,
+.trajectory-form select {
     width: 100%;
     padding: 12px;
     border: 1px solid var(--border);
@@ -235,15 +231,16 @@ body {
     cursor: pointer;
 }
 
-.scale-section select:focus {
+.scale-section select:focus,
+.trajectory-form select:focus {
     border-color: var(--primary);
 }
 
 .helper-text {
     font-size: 10px;
     color: var(--muted);
-    line-height: 1.5;
-    margin-top: 8px;
+    line-height: 1.6;
+    margin-top: 7px;
 }
 
 .divider {
@@ -251,6 +248,8 @@ body {
     background: var(--border);
     margin: 22px 0;
 }
+
+/* PONTOS */
 
 .points-header {
     display: flex;
@@ -260,6 +259,16 @@ body {
 
 .points-header h4 {
     font-size: 13px;
+}
+
+.point-count {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--primary);
+    background: #eef0ff;
+    padding: 7px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
 }
 
 .add-btn {
@@ -278,8 +287,6 @@ body {
     background: var(--primary-dark);
     transform: scale(1.05);
 }
-
-/* CARTÕES DOS PONTOS */
 
 .points-list {
     display: flex;
@@ -331,10 +338,8 @@ body {
     background: transparent;
     border: none;
     color: #b0b3c0;
-    font-size: 17px;
+    font-size: 19px;
     cursor: pointer;
-    transition: .2s;
-    line-height: 1;
 }
 
 .remove-btn:hover {
@@ -363,13 +368,225 @@ body {
     font-family: inherit;
     font-size: 12px;
     color: var(--text);
-    transition: .2s;
 }
 
 .coordinate-field input:focus {
     border-color: var(--primary);
     box-shadow: 0 0 0 3px rgba(83, 103, 232, .08);
 }
+
+/* TRAJETÓRIAS */
+
+.trajectory-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.trajectory-heading h3 {
+    font-size: 14px;
+}
+
+.trajectory-heading p {
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+.trajectory-icon {
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #eef0ff;
+    color: var(--primary);
+    font-size: 24px;
+    border-radius: 9px;
+}
+
+.trajectory-form > label {
+    margin-top: 16px;
+}
+
+.trajectory-points {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    max-height: 165px;
+    overflow-y: auto;
+    margin-top: 10px;
+}
+
+.trajectory-point-option {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 6px;
+    border-radius: 6px;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.trajectory-point-option:hover {
+    background: #f5f6ff;
+}
+
+.trajectory-point-option input {
+    accent-color: var(--primary);
+    cursor: pointer;
+}
+
+.option-color {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+}
+
+.trajectory-form select {
+    margin-top: 2px;
+}
+
+.curve-options {
+    margin-top: 18px;
+    display: none;
+}
+
+.curve-options.active {
+    display: block;
+}
+
+.curve-options label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.curve-options input {
+    width: 100%;
+    accent-color: var(--primary);
+    cursor: pointer;
+}
+
+#intensityValue {
+    display: block;
+    font-size: 10px;
+    color: var(--primary);
+    font-weight: 700;
+    text-align: right;
+    margin-top: 5px;
+}
+
+.trajectory-add-btn {
+    width: 100%;
+    padding: 12px;
+    margin-top: 18px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.trajectory-add-btn:hover {
+    background: var(--primary-dark);
+}
+
+.feedback {
+    font-size: 10px;
+    margin-top: 9px;
+    line-height: 1.5;
+    min-height: 12px;
+}
+
+.feedback.error {
+    color: #dc555d;
+}
+
+.feedback.success {
+    color: #269b69;
+}
+
+/* TRAJETÓRIAS SALVAS */
+
+.saved-trajectories {
+    margin-top: 25px;
+}
+
+.saved-trajectories h4 {
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+.trajectory-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 11px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 8px;
+}
+
+.trajectory-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.trajectory-color {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.trajectory-description {
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.trajectory-description small {
+    display: block;
+    color: var(--muted);
+    font-weight: 400;
+}
+
+.remove-trajectory {
+    border: none;
+    background: transparent;
+    color: #b0b3c0;
+    font-size: 17px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.remove-trajectory:hover {
+    color: #dc555d;
+}
+
+.empty-trajectories {
+    color: var(--muted);
+    font-size: 10px;
+    padding: 12px;
+    background: #f8f9fc;
+    border-radius: 8px;
+    line-height: 1.5;
+}
+
+/* LIMPAR */
 
 .clear-btn {
     width: 100%;
@@ -383,14 +600,13 @@ body {
     font-weight: 600;
     cursor: pointer;
     margin-top: 22px;
-    transition: .2s;
 }
 
 .clear-btn:hover {
     background: #ffe8e8;
 }
 
-/* RODAPÉ */
+/* FOOTER */
 
 footer {
     text-align: center;
@@ -404,10 +620,6 @@ footer {
 @media (max-width: 950px) {
     .workspace {
         grid-template-columns: 1fr;
-    }
-
-    .control-card {
-        width: 100%;
     }
 
     .graph-container {
