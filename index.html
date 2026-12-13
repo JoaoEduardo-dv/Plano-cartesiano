@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plano Interativo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">
+            <div class="logo-icon">XY</div>
+            <div>
+                <h1>Plano Interativo</h1>
+                <span>Explore o plano cartesiano</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="intro">
+            <div>
+                <span class="tag">MATEMÁTICA INTERATIVA</span>
+                <h2>Construa seu plano cartesiano</h2>
+                <p>Adicione pontos, escolha suas coordenadas e visualize suas posições no gráfico.</p>
+            </div>
+        </section>
+
+        <section class="workspace">
+
+            <!-- ÁREA DO GRÁFICO -->
+            <div class="graph-card">
+                <div class="card-header">
+                    <div>
+                        <h3>Plano cartesiano</h3>
+                        <p>Visualização dos pontos adicionados</p>
+                    </div>
+                    <span class="live-status">
+                        <span></span> Ao vivo
+                    </span>
+                </div>
+
+                <div class="graph-container">
+                    <canvas id="graphCanvas"></canvas>
+                </div>
+
+                <div class="graph-legend">
+                    <div>
+                        <span class="legend-dot"></span>
+                        Ponto
+                    </div>
+                    <div>
+                        <span class="legend-line"></span>
+                        Projeção nos eixos
+                    </div>
+                    <div>
+                        <span class="legend-grid"></span>
+                        Grade
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAINEL DE CONTROLE -->
+            <aside class="control-card">
+
+                <div class="card-header">
+                    <div>
+                        <h3>Coordenadas</h3>
+                        <p>Gerencie seus pontos</p>
+                    </div>
+                    <span class="point-count" id="pointCount">1 ponto</span>
+                </div>
+
+                <div class="scale-section">
+                    <label for="scaleSelect">Escala dos eixos</label>
+                    <select id="scaleSelect">
+                        <option value="1">De 1 em 1</option>
+                        <option value="0.5">De 0,5 em 0,5</option>
+                        <option value="0.1">De 0,1 em 0,1</option>
+                    </select>
+                    <p class="helper-text">Define o intervalo entre as marcações dos eixos X e Y.</p>
+                </div>
+
+                <div class="divider"></div>
+
+                <div class="points-header">
+                    <h4>Meus pontos</h4>
+                    <button class="add-btn" id="addPointBtn" title="Adicionar ponto">
+                        +
+                    </button>
+                </div>
+
+                <div id="pointsList" class="points-list"></div>
+
+                <button class="clear-btn" id="clearBtn">
+                    Limpar todos os pontos
+                </button>
+
+            </aside>
+
+        </section>
+
+        <footer>
+            <p>Plano Interativo · Ferramenta de aprendizagem matemática</p>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+
+echo "# Plano-cartesiano" >> README.md
+git init
+git add README.md
+git commit -m "first commit"
+git branch -M main
+git remote add origin https://github.com/JoaoEduardo-dv/Plano-cartesiano.git
+git push -u origin main
